@@ -44,7 +44,7 @@ RUN install -d -o www-data -g www-data -m 0755 i logs \
 USER www-data
 
 # nginx image serving the static assets and proxying PHP requests to the app
-FROM nginx:1.31.8-alpine3.24@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72 AS web
+FROM nginx:1.31.11-alpine3.24@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS web
 COPY .docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY .docker/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
 WORKDIR /usr/share/nginx/html
