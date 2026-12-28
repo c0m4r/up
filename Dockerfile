@@ -2,7 +2,7 @@
 
 # Every base image is pinned by tag *and* digest, so a re-tagged or tampered
 # upstream image is never pulled silently. Dependabot bumps both together.
-FROM composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 AS composer
+FROM composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 
 FROM php:8.5.12-fpm-alpine3.24@sha256:951fb5b1780219b81d5daffa4cebef8e0077c537f3893d9790a5dfcd66ca334d AS php
 RUN set -eux; \
@@ -44,7 +44,7 @@ RUN install -d -o www-data -g www-data -m 0755 i logs \
 USER www-data
 
 # nginx image serving the static assets and proxying PHP requests to the app
-FROM nginx:1.31.8-alpine3.24@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72 AS web
+FROM nginx:1.31.11-alpine3.24@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS web
 COPY .docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY .docker/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
 WORKDIR /usr/share/nginx/html
