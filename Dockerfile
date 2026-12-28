@@ -4,12 +4,12 @@
 # upstream image is never pulled silently. Dependabot bumps both together.
 FROM composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 
-FROM php:8.5.12-fpm-alpine3.24@sha256:951fb5b1780219b81d5daffa4cebef8e0077c537f3893d9790a5dfcd66ca334d AS php
+FROM php:8.6.1-fpm-alpine3.24@sha256:82ad7bbdce820fac7963de97e5958966135b69d5967cd9745dfe6c49256ea03d AS php
 RUN set -eux; \
-    apk add --no-cache libjpeg-turbo libpng libwebp; \
-    apk add --no-cache --virtual .build-deps libjpeg-turbo-dev libpng-dev libwebp-dev linux-headers; \
+    apk add --no-cache libjpeg-turbo libpng libwebp libwebpdemux libwebpmux oniguruma; \
+    apk add --no-cache --virtual .build-deps libjpeg-turbo-dev libpng-dev libwebp-dev linux-headers oniguruma-dev; \
     docker-php-ext-configure gd --with-jpeg --with-webp; \
-    docker-php-ext-install -j"$(nproc)" exif gd sockets; \
+    docker-php-ext-install -j"$(nproc)" exif gd mbstring sockets; \
     apk del --no-network .build-deps; \
     mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /usr/share/nginx/html

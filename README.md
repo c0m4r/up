@@ -23,7 +23,7 @@ Uploaded image is verified and re-created from its contents to provide some laye
 
 ## Deps
 
-[PHP](https://www.php.net/) 8.5 | [Composer](https://getcomposer.org/) | [jQuery](https://jquery.com/) | [Twig](https://twig.symfony.com/) | [KEYS.css by Michael Hüneburg](https://github.com/michaelhue/keyscss)
+[PHP](https://www.php.net/) 8.5+ | [Composer](https://getcomposer.org/) | [jQuery](https://jquery.com/) | [Twig](https://twig.symfony.com/) | [KEYS.css by Michael Hüneburg](https://github.com/michaelhue/keyscss)
 
 ## Installation methods
 
@@ -42,7 +42,7 @@ The uploader listens on port `8080`; put it behind a TLS-terminating reverse pro
 
 What you get:
 
-* Images are built locally from the official [`php`](https://hub.docker.com/_/php) (8.5.12, FPM, Alpine) and [`nginx`](https://hub.docker.com/_/nginx) images, pinned by digest.
+* Images are built locally from the official [`php`](https://hub.docker.com/_/php) (8.6.1, FPM, Alpine) and [`nginx`](https://hub.docker.com/_/nginx) images, pinned by digest.
 * Composer dependencies are installed at build time from `composer.lock`, with plugins and scripts disabled. Nothing needs to be downloaded or run on the host.
 * PHP-FPM runs as `www-data`, both containers have a read-only root filesystem, drop all unneeded capabilities and set `no-new-privileges`.
 * Uploads and logs live in the `uploads` and `logs` named volumes, e.g. `docker compose exec php-fpm tail logs/uploads.log`.

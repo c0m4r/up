@@ -6,7 +6,10 @@ includes:
 
 parameters:
     level: max
-    phpVersion: 80512
+    # composer.json allows PHP 8.5.12+, the Docker images run 8.6
+    phpVersion:
+        min: 80512
+        max: 80601
     paths:
         - config.php
         - index.php
